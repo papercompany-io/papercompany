@@ -64,7 +64,7 @@ npm run sim -- 20 1 --one     # 20 runs, seed 1
 ```
 npm run test:replay           # same input, same result
 npm run test:online           # server API on local workerd
-bun test server
+bun test server               # needs bun
 ```
 
 ## Notes

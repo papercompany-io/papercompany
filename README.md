@@ -50,7 +50,7 @@ Electron 설치본은 사용자 데이터 폴더의 `.env`를 먼저 봅니다.
 - `server/` — Worker (계정, 멀티플레이, 대화 API), DB 스키마는 `migrations/`
 - `scripts/sim/` — 밸런스 봇
 - `playtest/` — Electron을 띄워서 직접 눌러 보고 화면 찍는 도구
-- `docs/` — 설계 문서. 규칙이나 수치를 왜 바꿨는지는 `docs/ASSUMPTIONS.md`에 번호 붙여서 남깁니다
+- `docs/` — 설계 문서. 규칙이나 수치를 바꾼 이유는 `docs/ASSUMPTIONS.md`에 번호 붙여서 기록
 
 ## 밸런스 봇
 화면 없이 봇이 커리어 전체를 플레이하고 결과를 찍어 줍니다. 수치를 바꾸면 같은 시드로 전후를 비교합니다.
@@ -62,7 +62,7 @@ npm run sim -- 20 1 --one     # 20판, 시드 1
 ```
 npm run test:replay           # 같은 입력이면 같은 결과가 나오는지
 npm run test:online           # 로컬 workerd로 서버 API
-bun test server
+bun test server               # bun 따로 설치
 ```
 
 ## 참고
