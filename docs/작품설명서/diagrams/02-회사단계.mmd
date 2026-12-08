@@ -1,0 +1,69 @@
+---
+config:
+  theme: base
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  flowchart:
+    curve: basis
+    padding: 18
+    nodeSpacing: 34
+    rankSpacing: 50
+    htmlLabels: true
+---
+flowchart TB
+
+  classDef base fill:#ffffff,stroke:#c4ced8,stroke-width:1px,color:#2b3440
+  classDef accent fill:#2f7db8,stroke:#266a9c,stroke-width:1px,color:#ffffff
+  classDef chrome fill:#2f3546,stroke:#2f3546,stroke-width:1px,color:#ffffff
+  classDef soft fill:#e8f2fa,stroke:#a9cdea,stroke-width:1px,color:#2c6fa8
+  classDef money fill:#e7f6ea,stroke:#59c46d,stroke-width:1px,color:#2f8742
+  classDef risk fill:#fdecea,stroke:#f07068,stroke-width:1px,color:#ad3229
+  classDef ghost fill:#ffffff,stroke:#a9b4c0,stroke-width:1px,stroke-dasharray:4 3,color:#4a5561
+
+  subgraph R1[" "]
+    direction LR
+    s0("<b>0 · 차고</b><br/><span style='font-size:13px;color:#6b7683'>대표 일정 · 제품 로드맵<br/>채용 · 엔젤~시드 · SAFE</span>")
+    s1("<b>1 · MVP</b><br/><span style='font-size:13px;color:#6b7683'>시장 · 인지도 · 광고 예산<br/>가격 정책 · 마케팅 지시</span>")
+    s2("<b>2 · 팀</b><br/><span style='font-size:13px;color:#6b7683'>인사 · 고객지원 · 복지<br/>사무실 이전 · ESOP · 대기업 영업</span>")
+    s0 -->|"핵심 기능 출시"| s1 -->|"첫 직원"| s2
+  end
+  subgraph R2[" "]
+    direction LR
+    s3("<b>3 · 조직</b><br/><span style='font-size:13px;color:#6b7683'>인프라 · 재무법무 · AI연구<br/>경영 모드 · 해외 진출</span>")
+    s4("<b>4 · 스케일업</b><br/><span style='font-size:13px;color:#6b7683'>경쟁사 인수(M&A)<br/>대형 해외 확장</span>")
+    s5("<b>5 · 상장사</b><br/><span style='font-size:13px;opacity:.85'>주가 · 분기 실적 · 가이던스<br/>지분 매각 · 사임</span>")
+    s3 -->|"시리즈 C 또는<br/>연매출 100억"| s4 -->|"상장(IPO)"| s5
+  end
+  R1 -->|"시리즈 B 또는 직원 20명"| R2
+  class s0,s1,s2,s3,s4 base
+  class s5 accent
+  style R1 fill:#f3f6f9,stroke:#dde3ea
+  style R2 fill:#f3f6f9,stroke:#dde3ea

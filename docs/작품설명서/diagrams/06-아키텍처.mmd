@@ -1,0 +1,92 @@
+---
+config:
+  theme: base
+  layout: elk
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  flowchart:
+    curve: basis
+    padding: 18
+    nodeSpacing: 34
+    rankSpacing: 50
+    htmlLabels: true
+---
+flowchart TB
+
+  classDef base fill:#ffffff,stroke:#c4ced8,stroke-width:1px,color:#2b3440
+  classDef accent fill:#2f7db8,stroke:#266a9c,stroke-width:1px,color:#ffffff
+  classDef chrome fill:#2f3546,stroke:#2f3546,stroke-width:1px,color:#ffffff
+  classDef soft fill:#e8f2fa,stroke:#a9cdea,stroke-width:1px,color:#2c6fa8
+  classDef money fill:#e7f6ea,stroke:#59c46d,stroke-width:1px,color:#2f8742
+  classDef risk fill:#fdecea,stroke:#f07068,stroke-width:1px,color:#ad3229
+  classDef ghost fill:#ffffff,stroke:#a9b4c0,stroke-width:1px,stroke-dasharray:4 3,color:#4a5561
+
+  subgraph TOOLS["개발 도구"]
+    direction LR
+    bot("<b>밸런싱 봇</b><br/><span style='font-size:13px;color:#6b7683'>scripts/sim · 화면 없이 커리어 전체</span>")
+    pt("<b>플레이테스트 드라이버</b><br/><span style='font-size:13px;color:#6b7683'>Playwright · 실제 앱 조작</span>")
+  end
+  subgraph CLIENT["게임 클라이언트"]
+    direction LR
+    ui("<b>화면 · React 18</b><br/><span style='font-size:13px;color:#6b7683'>앱 창 · 캔버스 픽셀 사무실</span>")
+    cmd("<b>명령 계층</b><br/><span style='font-size:13px;opacity:.85'>dispatch · 명령 103종</span>")
+    core("<b>게임 규칙 src/core</b><br/><span style='font-size:13px;opacity:.85'>순수 함수 · 시드 고정 난수</span>")
+    store("<b>상태 저장소</b><br/><span style='font-size:13px;color:#6b7683'>바뀌면 화면을 다시 그림</span>")
+    data[("<b>데이터 src/data</b><br/>JSON 40개")]
+    ui -->|"조작"| cmd --> core --> store
+    data --> core
+  end
+  plat("<b>플랫폼 어댑터</b><br/><span style='font-size:13px;color:#6b7683'>저장 · 계정 · AI 대화</span>")
+  subgraph DESK["Electron"]
+    main("<b>메인 프로세스</b><br/><span style='font-size:13px;color:#6b7683'>파일 저장 · 백업<br/>로그인 토큰 · LLM 키 보관</span>")
+  end
+  subgraph CF["Cloudflare"]
+    direction TB
+    worker("<b>Worker</b><br/><span style='font-size:13px;color:#6b7683'>/api/auth · /api/mp · /api/talk</span>")
+    d1[("<b>D1</b><br/>계정 · 세션 · 순위")]
+    r2[("<b>R2</b><br/>저장 · 명령 기록")]
+    cron("<b>cron 15분</b><br/><span style='font-size:13px;color:#6b7683'>재실행 검증 · 정리</span>")
+    worker --> d1
+    worker --> r2
+    cron --> d1
+  end
+  llm(["<b>OpenRouter</b><br/>LLM"])
+  bot -.-> core
+  pt -.-> ui
+  store --> plat
+  plat -->|"IPC"| main
+  plat -->|"HTTPS"| worker
+  main --> llm
+  worker --> llm
+  class ui,store,plat,main,worker,cron,bot,pt base
+  class cmd accent
+  class core chrome
+  class llm ghost

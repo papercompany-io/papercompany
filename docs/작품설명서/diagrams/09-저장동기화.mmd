@@ -1,0 +1,65 @@
+---
+config:
+  theme: base
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  flowchart:
+    curve: basis
+    padding: 18
+    nodeSpacing: 34
+    rankSpacing: 50
+    htmlLabels: true
+---
+flowchart LR
+
+  classDef base fill:#ffffff,stroke:#c4ced8,stroke-width:1px,color:#2b3440
+  classDef accent fill:#2f7db8,stroke:#266a9c,stroke-width:1px,color:#ffffff
+  classDef chrome fill:#2f3546,stroke:#2f3546,stroke-width:1px,color:#ffffff
+  classDef soft fill:#e8f2fa,stroke:#a9cdea,stroke-width:1px,color:#2c6fa8
+  classDef money fill:#e7f6ea,stroke:#59c46d,stroke-width:1px,color:#2f8742
+  classDef risk fill:#fdecea,stroke:#f07068,stroke-width:1px,color:#ad3229
+  classDef ghost fill:#ffffff,stroke:#a9b4c0,stroke-width:1px,stroke-dasharray:4 3,color:#4a5561
+
+  pt("<b>자동 저장 지점</b><br/><span style='font-size:13px;color:#6b7683'>날짜 변경 · 투자 · 채용<br/>판 종료 · 앱 종료 직전</span>")
+  local("<b>로컬 저장 + 직전 백업</b><br/><span style='font-size:13px;color:#6b7683'>Electron 파일 / 웹 localStorage</span>")
+  q{"온라인 모드?"}
+  put("<b>클라우드 main 칸 올리기</b><br/><span style='font-size:13px;opacity:.85'>Worker → R2</span>")
+  c{"충돌 409?"}
+  newer("<b>더 최신 쪽 적용</b><br/><span style='font-size:13px;color:#6b7683'>로컬 저장 시각 비교 · 알림</span>")
+  ok("<b>동기화 끝</b>")
+  stay("<b>로컬만 유지</b><br/><span style='font-size:13px;color:#6b7683'>설정에서 언제든 로그인</span>")
+  pt --> local --> q
+  q -->|"예"| put --> c
+  q -->|"아니오"| stay
+  c -->|"예"| newer
+  c -->|"아니오"| ok
+  class pt,local,newer,ok,stay base
+  class put accent

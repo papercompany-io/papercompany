@@ -1,0 +1,60 @@
+---
+config:
+  theme: base
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  sequence:
+    mirrorActors: false
+    actorMargin: 56
+    messageMargin: 38
+    boxMargin: 8
+    noteMargin: 12
+    wrap: false
+---
+sequenceDiagram
+  autonumber
+  participant P as 대표
+  participant I as 투자 창
+  participant V as 투자사 12곳
+  participant M as 메신저
+  P->>I: 라운드 열기 (내줄 지분 · 희망 기업가치)
+  P->>V: 레터 4종 (회사 소개 · 투자 제안 · 추가 자료 · 공동 투자 의향)
+  V-->>M: 다음 날 답장 · 관심 +N과 그 이유
+  P->>V: 투자 결정 요청
+  Note over V: 결정 확률 = 관심 · 조건 · 경기 · 명성<br/>실사(버그 · 최근 장애) · 거절 소문
+  alt 리드 결정
+    V-->>P: 리드 투자 확정
+    P->>V: 다른 투자사에 공동 투자 요청 (클럽딜)
+    P->>I: 제안서 수락
+    I-->>P: 신주 발행 · 지분 희석 (예: 내 지분 80% → 70%)
+  else 거절
+    V-->>M: 거절 이유 · 다른 투자사에 소문
+  end

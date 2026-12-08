@@ -1,0 +1,99 @@
+---
+config:
+  theme: base
+  layout: elk
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  flowchart:
+    curve: basis
+    padding: 18
+    nodeSpacing: 34
+    rankSpacing: 50
+    htmlLabels: true
+---
+flowchart TB
+
+  classDef base fill:#ffffff,stroke:#c4ced8,stroke-width:1px,color:#2b3440
+  classDef accent fill:#2f7db8,stroke:#266a9c,stroke-width:1px,color:#ffffff
+  classDef chrome fill:#2f3546,stroke:#2f3546,stroke-width:1px,color:#ffffff
+  classDef soft fill:#e8f2fa,stroke:#a9cdea,stroke-width:1px,color:#2c6fa8
+  classDef money fill:#e7f6ea,stroke:#59c46d,stroke-width:1px,color:#2f8742
+  classDef risk fill:#fdecea,stroke:#f07068,stroke-width:1px,color:#ad3229
+  classDef ghost fill:#ffffff,stroke:#a9b4c0,stroke-width:1px,stroke-dasharray:4 3,color:#4a5561
+
+  subgraph P["플레이어가 정하는 것"]
+    direction LR
+    ceo("<b>대표 일정</b>")
+    ord("<b>맡은 일 · 채용 · 복지</b>")
+    mkt("<b>광고 · 마케팅 · 가격</b>")
+    raise("<b>투자 라운드</b>")
+  end
+  out("<b>직원 출력</b><br/><span style='font-size:13px;color:#6b7683'>등급 · 숙련 · 만족 · 건강 · AI</span>")
+  feat("<b>기능 개발</b>")
+  appeal("<b>제품 매력도</b>")
+  bug("<b>버그 · 기술 부채</b>")
+  aware("<b>인지도</b>")
+  share("<b>시장 점유율</b>")
+  users("<b>사용자 유입 · 이탈</b>")
+  rev("<b>매출</b><br/><span style='font-size:13px;color:#6b7683'>구독 · 광고 · 수수료 · 대기업</span>")
+  cash("<b>현금 · 런웨이</b>")
+  val("<b>기업가치</b>")
+  subgraph X["바깥 힘"]
+    direction LR
+    rival("<b>경쟁사</b><br/><span style='font-size:13px;color:#6b7683'>성격 · 반격</span>")
+    econ("<b>경기 순환</b>")
+    story("<b>사건 스토리텔러</b>")
+  end
+  loan("<b>대출 제안</b><br/><span style='font-size:13px;color:#6b7683'>런웨이 4개월 미만</span>")
+  bk("<b>파산</b><br/><span style='font-size:13px;color:#6b7683'>잔고 바닥</span>")
+  ceo --> out
+  ord --> out
+  out --> feat
+  feat --> appeal
+  feat --> bug
+  mkt --> aware
+  appeal --> share
+  aware --> share
+  share --> users
+  bug -->|"장애 · 이탈"| users
+  users --> rev --> cash
+  rev --> val
+  val -->|"라운드 조건"| raise
+  raise -->|"투자금 · 지분 희석"| cash
+  cash --> loan
+  cash --> bk
+  X -.->|"점유율 · 수요 · 사건"| share
+  class ceo,ord,mkt,raise chrome
+  class out,feat,appeal,aware,share,users,val base
+  class rev,cash money
+  class bug,loan,bk risk
+  class rival,econ,story ghost
+  style X fill:#ffffff,stroke:#c4ced8,stroke-dasharray:4 3

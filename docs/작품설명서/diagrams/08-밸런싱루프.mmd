@@ -1,0 +1,64 @@
+---
+config:
+  theme: base
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  flowchart:
+    curve: basis
+    padding: 18
+    nodeSpacing: 34
+    rankSpacing: 50
+    htmlLabels: true
+---
+flowchart LR
+
+  classDef base fill:#ffffff,stroke:#c4ced8,stroke-width:1px,color:#2b3440
+  classDef accent fill:#2f7db8,stroke:#266a9c,stroke-width:1px,color:#ffffff
+  classDef chrome fill:#2f3546,stroke:#2f3546,stroke-width:1px,color:#ffffff
+  classDef soft fill:#e8f2fa,stroke:#a9cdea,stroke-width:1px,color:#2c6fa8
+  classDef money fill:#e7f6ea,stroke:#59c46d,stroke-width:1px,color:#2f8742
+  classDef risk fill:#fdecea,stroke:#f07068,stroke-width:1px,color:#ad3229
+  classDef ghost fill:#ffffff,stroke:#a9b4c0,stroke-width:1px,stroke-dasharray:4 3,color:#4a5561
+
+  m("<b>① 측정</b><br/><span style='font-size:13px;color:#6b7683'>전략 봇 · 보통 봇<br/>같은 시드 수십 판</span>")
+  k("<b>② 지표</b><br/><span style='font-size:13px;color:#6b7683'>결정 밀도 · 빈 구간<br/>상장 · 파산 · 엔딩 분포</span>")
+  d("<b>③ 진단</b><br/><span style='font-size:13px;color:#6b7683'>시스템 감사 점수<br/>가설 세 개</span>")
+  f("<b>④ 수정</b><br/><span style='font-size:13px;color:#6b7683'>데이터 JSON · 규칙</span>")
+  r("<b>⑤ 같은 시드로 재측정</b>")
+  j{"⑥ 판단"}
+  a("<b>남김</b><br/><span style='font-size:13px;opacity:.85'>결정 기록 A-번호 + 코드 주석<br/>→ 다음 바퀴 ①로</span>")
+  b("<b>되돌림</b><br/><span style='font-size:13px;color:#6b7683'>→ ③ 진단으로</span>")
+  m --> k --> d --> f --> r --> j
+  j -->|"나아짐"| a
+  j -->|"나빠짐"| b
+  class m,k,d,f,r base
+  class a chrome
+  class b risk

@@ -1,0 +1,69 @@
+---
+config:
+  theme: base
+  fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+  themeVariables:
+    fontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"
+    fontSize: "15px"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#c4ced8"
+    primaryTextColor: "#2b3440"
+    secondaryColor: "#f3f6f9"
+    tertiaryColor: "#f3f6f9"
+    lineColor: "#7c8794"
+    clusterBkg: "#f3f6f9"
+    clusterBorder: "#dde3ea"
+    edgeLabelBackground: "#ffffff"
+    titleColor: "#4a5561"
+    actorBkg: "#2f3546"
+    actorBorder: "#2f3546"
+    actorTextColor: "#ffffff"
+    actorLineColor: "#c4ced8"
+    signalColor: "#4a5561"
+    signalTextColor: "#2b3440"
+    labelBoxBkgColor: "#e8f2fa"
+    labelBoxBorderColor: "#a9cdea"
+    labelTextColor: "#2c6fa8"
+    loopTextColor: "#2c6fa8"
+    noteBkgColor: "#e8f2fa"
+    noteBorderColor: "#a9cdea"
+    noteTextColor: "#2c6fa8"
+    activationBkgColor: "#d6e8f6"
+    activationBorderColor: "#7fb0d8"
+    sequenceNumberColor: "#ffffff"
+  flowchart:
+    curve: basis
+    padding: 18
+    nodeSpacing: 34
+    rankSpacing: 50
+    htmlLabels: true
+---
+flowchart TB
+
+  classDef base fill:#ffffff,stroke:#c4ced8,stroke-width:1px,color:#2b3440
+  classDef accent fill:#2f7db8,stroke:#266a9c,stroke-width:1px,color:#ffffff
+  classDef chrome fill:#2f3546,stroke:#2f3546,stroke-width:1px,color:#ffffff
+  classDef soft fill:#e8f2fa,stroke:#a9cdea,stroke-width:1px,color:#2c6fa8
+  classDef money fill:#e7f6ea,stroke:#59c46d,stroke-width:1px,color:#2f8742
+  classDef risk fill:#fdecea,stroke:#f07068,stroke-width:1px,color:#ad3229
+  classDef ghost fill:#ffffff,stroke:#a9b4c0,stroke-width:1px,stroke-dasharray:4 3,color:#4a5561
+
+  in(["<b>대표가 쓴 말</b><br/>DM · 부서 채널 · #전체"])
+  pre("<b>① 게임 규칙이 먼저 판정</b><br/><span style='font-size:13px;color:#6b7683'>칭찬 반복 · 지시 거절 · 병가 · 퇴사 예정<br/>→ 반응 표</span>")
+  ctx("<b>직원 상태 · 회사 사정은 말로만</b><br/><span style='font-size:13px;color:#6b7683'>만족도 · 월급 숫자는 넘기지 않음</span>")
+  q{"LLM 연결?"}
+  llm("<b>② LLM 한 번 호출</b><br/><span style='font-size:13px;opacity:.85'>JSON: 뜻 · 의도 20종 · 말투 · 업무<br/>부른 사람 · 반응 · 답장</span>")
+  fb("<b>키워드 사전 + 대사 조각</b><br/><span style='font-size:13px;color:#6b7683'>같은 시드면 같은 답</span>")
+  clean("<b>③ 답 다듬기</b><br/><span style='font-size:13px;color:#6b7683'>이모지 · 욕설 걸러냄 · 120자</span>")
+  fx("<b>④ 효과는 규칙이 미리 정한 그대로</b><br/><span style='font-size:13px;opacity:.85'>만족 · 건강 · 맡은 일 변경 · 냉랭 · 퇴사</span>")
+  out(["<b>직원 답장 + 효과</b>"])
+  in --> pre --> q
+  ctx -.-> llm
+  q -->|"예"| llm --> clean --> fx
+  q -->|"아니오 · 실패 · 12초 초과"| fb --> fx
+  fx --> out
+  class in,out base
+  class pre,clean,fb base
+  class ctx ghost
+  class llm accent
+  class fx chrome
